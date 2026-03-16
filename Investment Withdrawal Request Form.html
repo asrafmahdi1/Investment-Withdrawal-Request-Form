@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Investment Submit</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#1e90ff,#00c9a7);
+padding:20px;
+}
+
+.form-box{
+background:white;
+padding:25px;
+max-width:420px;
+margin:auto;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+color:#333;
+}
+
+label{
+font-weight:bold;
+color:#444;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+input:focus{
+outline:none;
+border-color:#1e90ff;
+box-shadow:0 0 5px rgba(30,144,255,0.5);
+}
+
+button{
+width:100%;
+padding:13px;
+margin-top:10px;
+background:linear-gradient(90deg,#28a745,#00c851);
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:linear-gradient(90deg,#218838,#009e44);
+}
+
+.ref{
+text-align:center;
+margin-top:15px;
+font-size:15px;
+}
+
+.ref b{
+color:#ff3b3b;
+font-size:17px;
+}
+
+.user-card{
+background:white;
+margin:20px auto;
+padding:15px;
+max-width:420px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.user-card h3{
+color:#1e90ff;
+margin-bottom:5px;
+}
+
+.user-card img{
+margin-top:10px;
+width:100%;
+border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="form-box">
+
+<h2>User Investment Submit</h2>
+
+<form id="form">
+
+<label>User Name</label>
+<input type="text" id="name" required>
+
+<label>User ID</label>
+<input type="text" id="userid" required>
+
+<label>Total Investment</label>
+<input type="number" id="amount" required>
+
+<label>bKash / Nagad Number</label>
+<input type="text" id="number" required>
+
+<label>Personal Gmail</label>
+<input type="email" id="gmail" required>
+
+<label>Submit File</label>
+<input type="file" id="file">
+
+<button type="submit">Submit</button>
+
+</form>
+
+<div class="ref">
+Refered By <b>ASRAF MAHDI</b>
+</div>
+
+</div>
+
+<div id="list"></div>
+
+<script>
+
+document.getElementById("form").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+let userid=document.getElementById("userid").value;
+let amount=document.getElementById("amount").value;
+let number=document.getElementById("number").value;
+let gmail=document.getElementById("gmail").value;
+let file=document.getElementById("file").files[0];
+
+let reader=new FileReader();
+
+reader.onload=function(){
+
+let html=`
+<div class="user-card">
+<h3>${name}</h3>
+<p><b>User ID:</b> ${userid}</p>
+<p><b>Total Investment:</b> ${amount} Tk</p>
+<p><b>bKash/Nagad:</b> ${number}</p>
+<p><b>Gmail:</b> ${gmail}</p>
+<img src="${reader.result}">
+</div>
+`;
+
+document.getElementById("list").innerHTML+=html;
+
+}
+
+if(file){
+reader.readAsDataURL(file);
+}
+
+});
+
+</script>
+
+</body>
+</html>
